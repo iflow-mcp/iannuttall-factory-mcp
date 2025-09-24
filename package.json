@@ -28,6 +28,11 @@
       "import": "./dist/sitemapCache.js",
       "require": "./dist/sitemapCache.cjs"
     },
+    "./tools/searchContent": {
+      "types": "./dist/tools/searchContent.d.ts",
+      "import": "./dist/tools/searchContent.js",
+      "require": "./dist/tools/searchContent.cjs"
+    },
     "./tools/searchDocs": {
       "types": "./dist/tools/searchDocs.d.ts",
       "import": "./dist/tools/searchDocs.js",

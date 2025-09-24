@@ -6,6 +6,7 @@ import { getConfig } from "./config.js";
 import { logInfo } from "./logger.js";
 import { fetchDocMarkdownInputSchema, fetchFactoryDocMarkdown } from "./tools/fetchDocMarkdown.js";
 import { searchDocsInputSchema, searchFactoryDocs } from "./tools/searchDocs.js";
+import { searchContentInputSchema, searchContent } from "./tools/searchContent.js";
 
 export const createServer = (): McpServer => {
   const config = getConfig();
@@ -51,6 +52,27 @@ export const createServer = (): McpServer => {
           {
             type: "text",
             text: markdown
+          }
+        ]
+      };
+    }
+  );
+
+  server.registerTool(
+    "searchContent",
+    {
+      title: "Search Factory.ai Markdown Content",
+      description: "Search cached Factory.ai documentation markdown content",
+      inputSchema: searchContentInputSchema
+    },
+    async (args) => {
+      const validated = z.object(searchContentInputSchema).parse(args);
+      const results = await searchContent({ ...validated });
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Factory.ai content search:\n${JSON.stringify(results, null, 2)}`
           }
         ]
       };

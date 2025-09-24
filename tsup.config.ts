@@ -21,6 +21,7 @@ export default defineConfig([
       sitemapCache: "src/sitemapCache.ts",
       "tools/searchDocs": "src/tools/searchDocs.ts",
       "tools/fetchDocMarkdown": "src/tools/fetchDocMarkdown.ts",
+      "tools/searchContent": "src/tools/searchContent.ts",
       cli: "bin/cli.ts"
     },
     format: ["esm", "cjs"],
