@@ -22,12 +22,15 @@ export const searchContent = async ({
   forceRefresh
 }: SearchContentArgs): Promise<Array<{ url: string; score: number }>> => {
   const config = getConfig();
-  const maxResults = limit ?? config.searchDefaultLimit;
+  const desiredLimit = limit ?? config.searchDefaultLimit;
+  const maxResults = Math.min(desiredLimit, config.searchMaxLimit);
 
   const docs = await searchFactoryDocs({ query, limit: maxResults, forceRefresh });
   for (const doc of docs) {
     await contentIndex.indexDocument(doc.url, forceRefresh);
   }
 
-  return contentIndex.search(query, maxResults);
+  const restrictToUrls = new Set(docs.map((doc) => doc.url));
+
+  return contentIndex.search(query, maxResults, restrictToUrls);
 };
