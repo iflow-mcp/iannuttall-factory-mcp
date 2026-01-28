@@ -1,5 +1,5 @@
 {
-  "name": "factory-mcp",
+  "name": "@iflow-mcp/iannuttall-factory-mcp",
   "version": "0.1.0",
   "description": "MCP server exposing Factory.ai CLI documentation tools",
   "author": "",
@@ -41,7 +41,7 @@
     "./cli": "./dist/cli.js"
   },
   "bin": {
-    "factory-mcp": "dist/cli.js"
+    "iflow-mcp-iannuttall-factory-mcp": "dist/cli.js"
   },
   "scripts": {
     "lint": "eslint \"src/**/*.ts\"",
